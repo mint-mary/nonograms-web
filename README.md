@@ -1,16 +1,27 @@
-# React + Vite
+# Нонограми (Nonograms)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Вебзастосунок-головоломка «Нонограми» (японські кросворди), розроблений у рамках командної роботи.
 
-Currently, two official plugins are available:
+## Стек технологій
+- **Фреймворк:** React
+- **Стилізація:** CSS / SCSS Modules
+- **Лінтери:** ESLint, Stylelint
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Команда та ролі
+- **Борисенеко Кіра** — таск-трекер, архітектурні домовленості та контракт даних, ігрова логіка
+- **Гапоненко Марія** — репозиторій, збірка, ESLint та Stylelint, валідація налаштувань
+- **Хомиченко Валерія** — PRD, базова конфігурація SCSS Modules та візуальні вимоги
 
-## React Compiler
+## Запуск проєкту
+    npm install
+    npm run dev
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Скрипти перевірки
+- `npm run build` — збірка проєкту
+- `npm run lint` — перевірка коду через ESLint
+- `npm run lint:style` — перевірка стилів через Stylelint
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Правила роботи з гілками
+- Основна гілка — `main`.
+- Кожна задача робиться в окремій гілці (наприклад, `chore/setup-linters`).
+- Зміни в `main` вносяться через Pull Request після перевірки збірки та лінтерів.
