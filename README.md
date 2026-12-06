@@ -28,5 +28,5 @@
 
 - ## Документація та планування
 
-* Дошка задач у Jira (Nonograms Web)]- https://nonograms-ks31.atlassian.net?continue=https%3A%2F%2Fnonograms-ks31.atlassian.net%2Fwelcome%2Fsoftware&atlOrigin=eyJpIjoiMDljNDk4ZTBhMGFjNGQyNGEwMmQ1ZmI5ODFkNmNjZTUiLCJwIjoiaiJ9 — доступ за запрошенням команди
+* Дошка задач у Jira (Nonograms Web)]- [https://nonograms-ks31.atlassian.net?continue=https%3A%2F%2Fnonograms-ks31.atlassian.net%2Fwelcome%2Fsoftware&atlOrigin=eyJpIjoiMDljNDk4ZTBhMGFjNGQyNGEwMmQ1ZmI5ODFkNmNjZTUiLCJwIjoiaiJ9](https://nonograms-ks31.atlassian.net/jira/software/projects/NONO/list?jql=project+%3D+NONO+ORDER+BY+cf%5B10019%5D+ASC&atlOrigin=eyJpIjoiNTE3M2VmYWMzZjI3NGY0YWJlNTk4MTYxNDQ4Mzc1ZTIiLCJwIjoiaiJ9) — доступ за запрошенням команди
 
