@@ -25,3 +25,8 @@
 - Основна гілка — `main`.
 - Кожна задача робиться в окремій гілці (наприклад, `chore/setup-linters`).
 - Зміни в `main` вносяться через Pull Request після перевірки збірки та лінтерів.
+
+- ## Документація та планування
+
+* Дошка задач у Jira (Nonograms Web)]- https://nonograms-ks31.atlassian.net?continue=https%3A%2F%2Fnonograms-ks31.atlassian.net%2Fwelcome%2Fsoftware&atlOrigin=eyJpIjoiMDljNDk4ZTBhMGFjNGQyNGEwMmQ1ZmI5ODFkNmNjZTUiLCJwIjoiaiJ9 — доступ за запрошенням команди
+
