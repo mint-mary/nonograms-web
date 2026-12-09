@@ -1,122 +1,125 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { PUZZLES } from './data/puzzles';
+import { useNonogram } from './engine/useNonogram';
 
 function App() {
-  const [count, setCount] = useState(0)
+  const {
+    puzzles,
+    currentPuzzle,
+    clues,
+    board,
+    mode,
+    isWon,
+    interactionModes,
+    setMode,
+    selectPuzzle,
+    resetBoard,
+    handleCellClick,
+  } = useNonogram(PUZZLES);
+
+  if (!currentPuzzle) {
+    return (
+      <main>
+        <p>Рівні не знайдено</p>
+      </main>
+    );
+  }
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
+    <main>
+      <header>
+        <h1>Нонограми</h1>
+        <nav aria-label="Вибір рівня">
+          {puzzles.map((puzzle) => (
+            <button
+              key={puzzle.id}
+              type="button"
+              onClick={() => selectPuzzle(puzzle.id)}
+              aria-pressed={puzzle.id === currentPuzzle.id}
+            >
+              {puzzle.title}
+            </button>
+          ))}
+        </nav>
+      </header>
+
+      <section aria-label="Керування грою">
         <button
           type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
+          onClick={() => setMode(interactionModes.FILL)}
+          aria-pressed={mode === interactionModes.FILL}
         >
-          Count is {count}
+          Зафарбувати
+        </button>
+        <button
+          type="button"
+          onClick={() => setMode(interactionModes.CROSS)}
+          aria-pressed={mode === interactionModes.CROSS}
+        >
+          Хрестик
+        </button>
+        <button type="button" onClick={resetBoard}>
+          Скинути
         </button>
       </section>
 
-      <div className="ticks"></div>
+      {isWon && (
+        <div role="status">
+          Рівень «{currentPuzzle.title}» пройдено!
+        </div>
+      )}
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
+      <section aria-label="Ігрове поле">
+        <div>
+          <strong>Підказки стовпців:</strong>
           <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
+            {clues.cols.map((colClues, colIndex) => (
+              <li key={colIndex}>
+                Стовпець {colIndex + 1}: {colClues.join(' ')}
+              </li>
+            ))}
           </ul>
         </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
+
+        <div>
+          <strong>Підказки рядків:</strong>
           <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
+            {clues.rows.map((rowClues, rowIndex) => (
+              <li key={rowIndex}>
+                Рядок {rowIndex + 1}: {rowClues.join(' ')}
+              </li>
+            ))}
           </ul>
+        </div>
+
+        <div role="grid" aria-label={`Поле ${currentPuzzle.rows} на ${currentPuzzle.cols}`}>
+          {board.map((row, rowIndex) => (
+            <div key={rowIndex} role="row">
+              {row.map((cellState, colIndex) => {
+                const symbol =
+                  cellState === 'filled' ? '■' : cellState === 'crossed' ? '×' : '·';
+
+                return (
+                  <button
+                    key={`${rowIndex}-${colIndex}`}
+                    type="button"
+                    role="gridcell"
+                    onClick={() => handleCellClick(rowIndex, colIndex)}
+                    onContextMenu={(event) => {
+                      event.preventDefault();
+                      handleCellClick(rowIndex, colIndex, interactionModes.CROSS);
+                    }}
+                    aria-label={`Рядок ${rowIndex + 1}, стовпець ${colIndex + 1}, стан: ${cellState}`}
+                  >
+                    {symbol}
+                  </button>
+                );
+              })}
+            </div>
+          ))}
         </div>
       </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+    </main>
+  );
 }
 
-export default App
+export default App;
