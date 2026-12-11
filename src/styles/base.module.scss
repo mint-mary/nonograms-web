@@ -1,0 +1,70 @@
+@use './variables' as *;
+@use './mixins' as *;
+
+.surface-card {
+    background-color: $color-bg-surface;
+    border: 1px solid $color-border-light;
+    border-radius: $radius-lg;
+    box-shadow: $shadow-card;
+    color: $color-text-primary;
+    font-family: $font-family-base;
+}
+
+.control-button {
+    background-color: $color-bg-surface;
+    border: 1px solid $color-border-light;
+    border-radius: $radius-sm;
+    color: $color-text-primary;
+    cursor: pointer;
+    font-family: $font-family-base;
+    font-weight: 500;
+    padding: $spacing-sm $spacing-md;
+    transition:
+        background-color $transition-fast,
+        border-color $transition-fast,
+        color $transition-fast;
+
+    &:hover:not(:disabled) {
+        background-color: $color-cell-hover;
+        border-color: $color-border-strong;
+    }
+
+    &:focus-visible {
+        @include focus-ring;
+    }
+
+    &[aria-pressed='true'] {
+        background-color: $color-accent;
+        border-color: $color-accent;
+        color: $color-text-inverse;
+    }
+}
+
+.cell-base {
+    @include flex-center;
+
+    background-color: $color-cell-empty;
+    border: 1px solid $color-border-light;
+    font-family: $font-family-mono;
+    height: $cell-size-desktop;
+    transition: background-color $transition-fast;
+    width: $cell-size-desktop;
+
+    @include mobile {
+        height: $cell-size-mobile;
+        width: $cell-size-mobile;
+    }
+
+    &:focus-visible {
+        @include focus-ring;
+    }
+
+    &[data-state='filled'] {
+        background-color: $color-cell-filled;
+        border-color: $color-cell-filled;
+    }
+
+    &[data-state='crossed'] {
+        color: $color-cell-crossed;
+    }
+}

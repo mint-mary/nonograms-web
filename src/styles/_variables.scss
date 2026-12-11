@@ -1,0 +1,39 @@
+// Color palette
+$color-bg-page: #f4f6f9;
+$color-bg-surface: #fff;
+$color-bg-subtle: #e9eef5;
+$color-text-primary: #1a2230;
+$color-text-secondary: #526077;
+$color-text-inverse: #fff;
+$color-accent: #2563eb;
+$color-accent-hover: #1d4ed8;
+$color-accent-soft: #dbeafe;
+$color-success-bg: #dcfce7;
+$color-success-text: #166534;
+$color-success-border: #86efac;
+
+// States of the nonogram cells
+$color-cell-empty: #fff;
+$color-cell-hover: #f1f5f9;
+$color-cell-filled: #1e293b;
+$color-cell-crossed: #64748b;
+$color-border-light: #cbd5e1;
+$color-border-strong: #64748b;
+
+// Typography
+$font-family-base: 'Segoe UI', system-ui, -apple-system, sans-serif;
+$font-family-mono: 'Consolas', 'Courier New', monospace;
+
+// Grid dimensions and margins
+$cell-size-desktop: 34px;
+$cell-size-mobile: 26px;
+$clue-panel-size: 96px;
+$spacing-xs: 4px;
+$spacing-sm: 8px;
+$spacing-md: 16px;
+$spacing-lg: 24px;
+$radius-sm: 6px;
+$radius-md: 10px;
+$radius-lg: 14px;
+$shadow-card: 0 4px 16px rgb(15 23 42 / 8%);
+$transition-fast: 0.15s ease;
